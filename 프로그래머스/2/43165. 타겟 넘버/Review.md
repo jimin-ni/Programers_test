@@ -58,11 +58,33 @@ function solution(numbers, target) {
 
 #### **😅개선점**
 
-1. `for i in range():` 
+1. 바깥 i의 부호가 안쪽 k루프에 반영되지 않음
+2. -,+ 뒤집는 개수가 1개 또는 2개로 고정(for문이 2개이고, 만족하면 break로 탈출하기 때문에)
+3. dfs 활용이 필요
 
 ### **다른 풀이**
 
 ```js
+function solution(numbers, target) {
+    var answer = 0;
+    
+    //메소드 
+    function dfs(idx,currentSum){
+        // 모든 숫자를 다 썼다
+        if(idx === numbers.length){
+            if (currentSum === target){
+                answer++
+            }
+            return;
+        }
+        dfs(idx +1, currentSum+numbers[idx])
+        
+        dfs(idx +1, currentSum-numbers[idx])
+    }
+    
+    dfs(0,0)
+    return answer
+}
 ```
 
 #### **📝해설**
