@@ -13,14 +13,41 @@
 ### **🧾나의 풀이**
 
 ```js
-function solution(topping) {
-    let answer = 0;
-    for(let i = 0; i < topping.length; i++) {
-        const chulsu = new Set(topping.slice(0, i));
-        const brother = new Set(topping.slice(i));
-        if(chulsu.size === brother.size) answer++;
+function solution(numbers, target) {
+    var answer = 0;
+    // 더하고 빼서 만들기 
+    
+    // 일단 다 더한 상태를 전제
+    let calc = 0
+    for(let e of numbers){
+        calc += e
     }
-    return answer;
+    console.log(calc)
+    
+    //메소드 선언: 타겟값과 같은지 판단
+    function isTarget(calc,target){
+        if(calc === target){
+            answer++;
+        }
+        return answer
+    }
+    
+    // 하나씩 빼기
+    for(let i = 0; i < numbers.length; i++){
+        let numA = numbers[i];
+        calc -= 2* numA
+        isTarget(calc,target)
+        calc += 2*numA
+        for(let k = i+1; k < numbers.length; k++){
+            let numB = numbers[k]
+            calc -= 2*numB
+            isTarget(calc,target)
+            calc += 2*numB
+            }
+        }
+    
+    
+    return answer
 }
 ```
 
